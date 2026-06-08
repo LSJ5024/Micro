@@ -78,14 +78,4 @@ export const INDICATOR_SOURCES: IndicatorMeta[] = [
     refreshGroup: 'daily',
     dataSource: { provider: 'ecos', statCode: '817Y002', itemCode1: '010210000', cycle: 'D' },
   },
-  {
-    id: 'unemployment-rate',
-    name: '실업률',
-    nameEn: 'Unemployment Rate',
-    unit: '%',
-    source: '통계청 KOSIS',
-    refreshInterval: 60 * 60 * 24 * 30,
-    refreshGroup: 'monthly',
-    dataSource: { provider: 'kosis', orgId: '101', tblId: 'DT_1DA7001S', itmId: 'T20', objL1: '13103', prdSe: 'M' },
-  },
 ];
