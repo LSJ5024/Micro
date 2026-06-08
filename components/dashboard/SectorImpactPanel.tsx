@@ -1,6 +1,7 @@
 'use client';
 
 import type { SectorImpact } from '@/types';
+import { Badge } from '@/components/ui/Badge';
 
 function ImpactBar({ score }: { score: number }) {
   const pct = Math.min(100, (Math.abs(score) / 5) * 100);
@@ -29,7 +30,18 @@ export function SectorImpactPanel({
           onClick={() => onSelect?.(sector.sectorId)}
           className="grid grid-cols-[1fr_2fr_auto] items-center gap-3 text-left"
         >
-          <span className="text-sm">{sector.sectorName}</span>
+          <span className="flex flex-col gap-1 text-sm">
+            {sector.sectorName}
+            {sector.keyDrivers.length > 0 && (
+              <span className="flex flex-wrap gap-1">
+                {sector.keyDrivers.map((driver) => (
+                  <Badge key={driver} variant={sector.direction === 'negative' ? 'negative' : 'positive'}>
+                    {driver}
+                  </Badge>
+                ))}
+              </span>
+            )}
+          </span>
           <ImpactBar score={sector.score} />
           <span className={`text-sm font-medium ${sector.score >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
             {sector.score > 0 ? '+' : ''}
