@@ -1,16 +1,8 @@
 {
   "crons": [
     {
-      "path": "/api/refresh?type=realtime",
-      "schedule": "*/15 * * * *"
-    },
-    {
       "path": "/api/refresh?type=daily",
-      "schedule": "0 9 * * 1-5"
-    },
-    {
-      "path": "/api/refresh?type=monthly",
-      "schedule": "0 8 1 * *"
+      "schedule": "0 9 * * *"
     }
   ]
 }
