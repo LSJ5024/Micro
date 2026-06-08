@@ -56,7 +56,7 @@ export const INDICATOR_SOURCES: IndicatorMeta[] = [
     source: '한국은행 ECOS',
     refreshInterval: 60 * 60 * 24 * 90,
     refreshGroup: 'monthly',
-    dataSource: { provider: 'ecos', statCode: '200Y001', itemCode1: '10101', cycle: 'Q' },
+    dataSource: { provider: 'ecos', statCode: '200Y104', itemCode1: '1400', cycle: 'Q' },
   },
   {
     id: 'exchange-rate',
